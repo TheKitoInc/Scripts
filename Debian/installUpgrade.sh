@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 
 ################################################################################
-# setup-system.sh
-#
-# Basic Debian VPS system configuration.
+# Basic Debian system configuration.
 #
 # - Configures Debian repositories
 # - Installs common system packages
@@ -145,10 +143,13 @@ chmod 755 "${UPGRADE_SCRIPT}"
 
 echo "=== Configuring automatic system upgrades ==="
 
-CRON_SCHEDULE="17 3 * * 0"
-CRON_ENTRY="${CRON_SCHEDULE} root ${UPGRADE_SCRIPT}"
+CRON_MINUTE=$((RANDOM % 60))
+CRON_HOUR=$((RANDOM % 7))
+CRON_SCHEDULE="${CRON_MINUTE} ${CRON_HOUR}  * * *"
 
-# Remove previous Kito upgrade entries and install exactly one.
+CRON_ENTRY="${CRON_SCHEDULE}    root    ${UPGRADE_SCRIPT}"
+
+# Remove previous upgrade entries and install exactly one.
 sed -i "\|${UPGRADE_SCRIPT}|d" /etc/crontab
 
 echo "${CRON_ENTRY}" >> /etc/crontab
