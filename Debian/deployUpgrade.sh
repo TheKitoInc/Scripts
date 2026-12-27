@@ -19,21 +19,25 @@ export DEBIAN_FRONTEND=noninteractive
 
 echo "=== Configuring APT repositories ==="
 
-cat > /etc/apt/sources.list <<'EOF'
-deb http://deb.debian.org/debian stable main
-deb-src http://deb.debian.org/debian stable main
+mkdir -p /etc/apt/sources.list.d
 
-deb http://deb.debian.org/debian stable-updates main
-deb-src http://deb.debian.org/debian stable-updates main
+rm -f /etc/apt/sources.list
 
-deb http://security.debian.org/debian-security stable-security main
-deb-src http://security.debian.org/debian-security stable-security main
+find /etc/apt/sources.list.d -type f \( -name '*.sources' -o -name '*.list' \) -delete
+
+cat > /etc/apt/sources.list.d/debian.sources <<'EOF'
+Types: deb deb-src
+URIs: https://deb.debian.org/debian
+Suites: stable stable-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb deb-src
+URIs: https://security.debian.org/debian-security
+Suites: stable-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 EOF
-
-if [[ -d /etc/apt/sources.list.d ]]; then
-    find /etc/apt/sources.list.d -type f -name '*.sources' -delete
-    find /etc/apt/sources.list.d -type f -name '*.list' -delete
-fi
 
 # ------------------------------------------------------------------------------
 # UPDATE
