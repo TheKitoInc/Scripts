@@ -107,6 +107,14 @@ echo "=== Updating package lists ==="
 
 apt-get update
 
+echo "=== Downloading packages ==="
+
+apt-get upgrade -y -d
+
+echo "=== Downloading distribution upgrade packages ==="
+
+apt-get dist-upgrade -y -d
+
 echo "=== Upgrading packages ==="
 
 apt-get upgrade -y
