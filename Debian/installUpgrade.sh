@@ -153,7 +153,7 @@ echo "=== Configuring automatic system upgrades ==="
 
 CRON_MINUTE=$((RANDOM % 60))
 CRON_HOUR=$((RANDOM % 7))
-CRON_SCHEDULE="${CRON_MINUTE}   ${CRON_HOUR}  * * *"
+CRON_SCHEDULE="${CRON_MINUTE} ${CRON_HOUR}  * * *"
 
 CRON_ENTRY="${CRON_SCHEDULE}    root    ${UPGRADE_SCRIPT}"
 
